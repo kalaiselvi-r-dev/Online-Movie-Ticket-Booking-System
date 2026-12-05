@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🎟 Select Show</h1>
+
+<div class="nav">
+  <button onclick="goAdmin()">📊 View Bookings</button>
+  <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<input id="show" placeholder="Enter Movie Name">
+
+<br>
+
+<button onclick="go()">🎬 Select Seats</button>
+
+<script>
+function go(){
+  let show = document.getElementById("show").value;
+  window.location.href = "/seats?show=" + show;
+}
+
+function goAdmin(){
+  window.location.href = "/admin";
+}
+
+function logout(){
+  window.location.href = "/logout";
+}
+</script>
+
+</body>
+</html>

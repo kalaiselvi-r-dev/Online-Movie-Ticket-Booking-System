@@ -1,0 +1,102 @@
+/* Background */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  color: white;
+  text-align: center;
+  margin: 0;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 700px;
+  margin: auto;
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* Screen */
+.screen {
+  background: white;
+  color: black;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 20px auto;
+  width: 80%;
+  font-weight: bold;
+  transform: perspective(100px) rotateX(-10deg);
+}
+
+/* Grid */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(10, 45px);
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Seat */
+.seat {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(145deg, #22c55e, #16a34a);
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.seat:hover {
+  transform: scale(1.1);
+}
+
+/* Selected */
+.selected {
+  background: #facc15;
+  color: black;
+}
+
+/* Booked */
+.booked {
+  background: red;
+  cursor: not-allowed;
+}
+
+/* Row Label */
+.row-label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+/* Buttons */
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  color: white;
+  font-weight: bold;
+}
+
+/* Summary */
+#summary {
+  margin-top: 15px;
+  font-size: 18px;
+  color: #00ffcc;
+}
+
+/* Nav */
+.nav {
+  margin-bottom: 15px;
+}

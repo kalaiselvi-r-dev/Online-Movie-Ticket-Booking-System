@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>📊 All Bookings</h1>
+
+<div class="nav">
+  <button onclick="goHome()">🏠 Home</button>
+  <button onclick="logout()">🚪 Logout</button>
+</div>
+
+<table border="1">
+<tr>
+<th>User</th>
+<th>Show</th>
+<th>Seat</th>
+</tr>
+
+{% for b in data %}
+<tr>
+<td>{{b.user}}</td>
+<td>{{b.show}}</td>
+<td>{{b.seat}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<script>
+function goHome(){
+  window.location.href = "/home";
+}
+
+function logout(){
+  window.location.href = "/logout";
+}
+</script>
+
+</body>
+</html>

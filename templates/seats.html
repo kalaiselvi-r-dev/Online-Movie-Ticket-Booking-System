@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>🎬 Select Seats</h1>
+
+  <div class="nav">
+    <button onclick="goHome()">🏠 Home</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <div class="screen">SCREEN</div>
+
+  <div id="grid"></div>
+
+  <div id="summary">Selected Seats: None</div>
+
+  <button onclick="book()">💳 Book Tickets</button>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const show = params.get("show");
+
+let selected = [];
+
+const rows = ["A","B","C","D","E"];
+
+async function loadSeats(){
+  let res = await fetch("/getSeats", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({show})
+  });
+
+  let booked = await res.json();
+
+  let grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  let seatNum = 1;
+
+  rows.forEach(row => {
+    for(let i=1;i<=10;i++){
+      let seatId = row + i;
+
+      let btn = document.createElement("button");
+      btn.innerText = seatId;
+      btn.className = "seat";
+
+      if(booked.includes(seatId)){
+        btn.classList.add("booked");
+        btn.disabled = true;
+      }
+
+      btn.onclick = () => {
+        btn.classList.toggle("selected");
+
+        if(selected.includes(seatId)){
+          selected = selected.filter(s => s != seatId);
+        } else {
+          selected.push(seatId);
+        }
+
+        updateSummary();
+      };
+
+      grid.appendChild(btn);
+      seatNum++;
+    }
+  });
+}
+
+function updateSummary(){
+  document.getElementById("summary").innerText =
+    selected.length > 0 ? 
+    "Selected Seats: " + selected.join(", ") :
+    "Selected Seats: None";
+}
+
+async function book(){
+  if(selected.length === 0){
+    alert("Select seats first ❌");
+    return;
+  }
+
+  let res = await fetch("/book",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({show, seats:selected})
+  });
+
+  let data = await res.json();
+  alert(data.message);
+
+  selected = [];
+  loadSeats();
+  updateSummary();
+}
+
+function goHome(){
+  window.location.href = "/home";
+}
+
+function logout(){
+  window.location.href = "/logout";
+}
+
+loadSeats();
+</script>
+
+</body>
+</html>
